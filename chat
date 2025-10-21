@@ -1,0 +1,131 @@
+import java.util.Scanner;
+
+public class Main {
+    int num;
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+            System.out.println("What would you like to name your chat bot?");
+            String name = input.nextLine();
+            names(name);
+            System.out.println(" your chatbot for today! Do you need help with the following: ");
+            categories();
+
+            System.out.println("________________________________________________");
+            System.out.print("Enter answer here: ");
+            String response = input.nextLine();
+
+            switch (response) {
+                case "" -> System.out.println("If you require answers continue, if not goodbye!");
+                case "Math" -> {
+                    System.out.println("Please specify which category of math: +, -, *, or /");
+                    String specific = input.nextLine();
+                    String[] symbols = {"+", "-", "*", "/"};
+                    boolean found = false;
+                    for (String symbol : symbols) {
+                        if (specific.equals(symbol)) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) {
+                        System.out.println("How many numbers will you be using?");
+                        int size = input.nextInt();
+                        double[] numbers = new double[size];
+                        input.nextLine(); // Consume newline
+                        switch (specific) {
+                            case "+" -> System.out.println("Which numbers are you adding?");
+                            case "-" -> System.out.println("Which numbers are you subtracting?");
+                            case "/" -> System.out.println("Which numbers are you dividing?");
+                            case "*" -> System.out.println("Which numbers are you multiplying?");
+                        }
+                        // Collect numbers
+                        for (int i = 0; i < numbers.length; i++) {
+                            System.out.print("Enter number: ");
+                            numbers[i] = input.nextDouble();
+                        }
+                        double result = numbers[0];  // start with first number
+                        for (int i = 1; i < numbers.length; i++) {
+                            switch (specific) {
+                                case "+" -> result += numbers[i];
+                                case "-" -> result -= numbers[i];
+                                case "*" -> result *= numbers[i];
+                                case "/" -> result /= numbers[i];
+                            }
+                        }
+                        System.out.println("________________________________________________");
+                        System.out.println("Result: " + result);
+                        System.out.println("________________________________________________");
+                    } else {
+                        System.out.println("Sorry, not a math operation.");
+                    }
+                }
+                case "Geography" -> {
+                    System.out.println("Do you need help with states, countries or continents?");
+                    String specific = input.nextLine();
+                    switch (specific) {
+                        case "states" -> {
+                            System.out.println("Illinois or Wisconsin?");
+                            String whichstate = input.nextLine();
+                            if (whichstate.equals("Illinois")) {
+                                System.out.println("Illinois is known as the Land Of Lincoln due to the connection Abraham Lincoln had to the state.");
+                            } else if (whichstate.equals("Wisconsin")) {
+                                System.out.println("Wisconsin is known as the cheese state due to the large production of milk since the 1940's");
+                            }
+                        }
+                        case "countries" -> {
+                            System.out.println("Spain or US?");
+                            String responsecountries = input.nextLine();
+                            if (responsecountries.equals("Spain")) {
+                                System.out.println("Spain is known as La Piel de Torro because of the bull riding roots and has a rich historic background. Spain contains beautiful architecture that is influenced from the ancient Romans.");
+                            } else if (responsecountries.equals("US")) {
+                                System.out.println("The official name of the US is the United States of America. It is known as the Land of Liberty due to the main purpose of conquering, and creating the country. It has a community of religously and culturally diverse people due to the many immigrants migrating during wars.");
+                            }
+                        }
+                        case "continents" -> {
+                            System.out.println("South America or Europe?");
+                            String continent = input.nextLine();
+                            if (continent.equals("South America")) {
+                                System.out.println("South America is known for its extraneous natural wonders and the rich culture that stems from both Europe and Africa. Its populated by a variety of cultures and religions due to the diverse influences from other continents.");
+                            } else if (continent.equals("Europe")) {
+                                System.out.println("Europe is known for its rich historic landmarks and unique art due to the birth of many western civilizations.");
+                            }
+                        }
+                        default -> System.out.println("Sorry not an option.");
+                    }
+                }
+                case "Animals" -> {
+                    System.out.println("Do you need assistance with lions or tigers?");
+                    String specific = input.nextLine();
+                    switch (specific) {
+                        case "lions" ->
+                                System.out.println("Lions are felines and a the second biggest type of cat in the world. They live in bg groups called prides anda re the only felines who live in prides.");
+                        case "tigers" ->
+                                System.out.println("Tigers are felines as well and are the biggest type of cat in the world. They love to swim and usually live solitarily. Each tiger has their own unique patterns on stripes, just like a human fingerprint");
+                        default -> System.out.println("Sorry not an option.");
+                    }
+                }
+                default -> System.out.println("Sorry, that is not an option!");
+            }
+            refreshing();
+
+
+
+    }
+
+    public static void names(String nameOfChat) {
+        String upper = nameOfChat.substring(0, 1).toUpperCase();
+        String rest = nameOfChat.substring(1);
+        System.out.println("__________________________________________");
+        System.out.printf("Hello, I am %s%s,%n", upper, rest);
+    }
+
+    // Method for categories
+    public static void categories() {
+        System.out.println("\n Math, \n Geography, \n Animals");
+    }
+
+    public static void refreshing() {
+        System.out.println("Hope you enjoyed learning! Refresh to learn a new topic.");
+    }
+}
